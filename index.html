@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Catalogue - Nissan Laurel C33</title>
+<style>
+  :root{
+    --bg:#0f1113;
+    --panel:#111316;
+    --muted:#9aa0a6;
+    --accent:#ff8c00;
+    --card:#141619;
+    --glass: rgba(255,255,255,0.03);
+    --radius:12px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color-scheme: dark;
+  }
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#070708);color:#e6eef6;}
+  .container{max-width:1200px;margin:24px auto;padding:20px;display:grid;grid-template-columns: 1fr 360px;gap:20px;}
+  header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--panel);border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+  header h1{margin:0;font-size:18px}
+  header small{color:var(--muted);font-size:13px}
+  .viewer{background:var(--card);border-radius:var(--radius);padding:14px;position:relative;overflow:hidden}
+  .car-wrap{position:relative;width:100%;aspect-ratio:16/9;background:var(--glass);border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .car-wrap img{max-width:100%;height:auto;display:block;user-select:none}
+  /* hotspots (percent positions) */
+  .hotspot{
+    position:absolute;
+    border-radius:8px;
+    padding:6px;
+    transform:translate(-50%,-50%);
+    min-width:36px;
+    min-height:36px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    transition:all .18s ease;
+    background:transparent;
+    border:2px dashed rgba(255,255,255,0.06);
+    backdrop-filter: blur(4px);
+  }
+  .hotspot:hover{transform:translate(-50%,-50%) scale(1.06);border-color:var(--accent);box-shadow:0 6px 22px rgba(0,0,0,0.6)}
+  .hotspot .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 4px 14px rgba(255,140,0,0.18);opacity:0.95}
+  /* sample hotspot positions - edit these percentages to align to your image */
+  /* front = bumper/hood area */
+  #hot-front{left:78%; top:44%} /* adjust */
+  #hot-engine{left:65%; top:36%}
+  #hot-left-wheel{left:84%; top:68%}
+  #hot-right-wheel{left:52%; top:68%}
+  #hot-exhaust{left:28%; top:72%}
+  #hot-interior{left:50%; top:50%}
+  #hot-trunk{left:20%; top:40%}
+  #hot-roof{left:50%; top:24%}
+  #hot-front-bumper{left:90%; top:50%}
+  #hot-rear-bumper{left:8%; top:50%}
+  /* sidebar */
+  aside{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;position:relative;min-height:420px}
+  .part-list{max-height:64vh;overflow:auto;padding-right:8px}
+  .part-item{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;margin-bottom:8px;background:rgba(255,255,255,0.015)}
+  .part-item h4{margin:0;font-size:14px}
+  .part-item small{color:var(--muted);font-size:12px}
+  .price{font-weight:700;font-size:14px}
+  .search{display:flex;gap:8px;margin-bottom:12px}
+  .search input{flex:1;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+  .controls{display:flex;gap:8px;margin-bottom:12px}
+  button{background:var(--accent);border:none;color:#07100b;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:600}
+  .muted{color:var(--muted);font-size:13px}
+  footer{grid-column:1/-1;margin-top:6px;color:var(--muted);font-size:13px;text-align:center}
+  /* responsive */
+  @media (max-width:980px){
+    .container{grid-template-columns:1fr; padding:12px}
+    aside{order:2}
+    .viewer{order:1}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Nissan Laurel C33 — Catalogue pièces</h1>
+      <small>Thème mécanique · Prix en USD · Image cliquable</small>
+    </div>
+    <div class="muted">Clique sur une zone de la voiture pour voir les pièces</div>
+  </header>
+
+  <section class="viewer">
+    <div class="car-wrap" id="carWrap">
+      <!-- Remplace `laurel_c33.jpg` par l'image locale ou URL que tu veux -->
+      <img id="carImage" src="laurel_c33.jpg" alt="Nissan Laurel C33">
+      <!-- Hotspots : position en %; modifie l'id & les coords ci-dessus en CSS pour correspondre à ton image -->
+      <div id="hot-engine" class="hotspot" data-zone="engine" title="Moteur">
+        <div class="dot"></div>
+      </div>
+      <div id="hot-front" class="hotspot" data-zone="front" title="Avant / Carrosserie">
+        <div class="dot"></div>
+      </div>
+      <div id="hot-left-wheel" class="hotspot" data-zone="left_wheel" title="Roue arrière droite">
+        <div class="dot"></div>
+      </div>
+      <div id="hot-right-wheel" class="hotspot" data-zone="right_wheel" title="Roue avant droite">
+        <div class="dot"></div>
+      </div>
+      <div id="hot-exhaust" class="hotspot" data-zone="exhaust" title="Échappement">
+        <div class="dot"></div>
+      </div>
+      <div id="hot-interior" class="hotspot" data-zone="interior" title="Intérieur">
+        <div class="dot"></div>
+      </div>
+      <div id="hot-trunk" class="hotspot" data-zone="rear" title="Arrière / Coffre">
+        <div class="dot"></div>
+      </div>
+      <div id="hot-roof" class="hotspot" data-zone="roof" title="Toit / Garnitures">
+        <div class="dot"></div>
+      </div>
+      <div id="hot-front-bumper" class="hotspot" data-zone="front_bumper" title="Pare-choc avant">
+        <div class="dot"></div>
+      </div>
+      <div id="hot-rear-bumper" class="hotspot" data-zone="rear_bumper" title="Pare-choc arrière">
+        <div class="dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <h3 style="margin:0">Pièces</h3>
+        <small class="muted">Zone sélectionnée: <span id="zoneName">Aucune</span></small>
+      </div>
+      <div>
+        <button id="exportBtn">Export CSV</button>
+      </div>
+    </div>
+
+    <div class="search">
+      <input id="searchInput" placeholder="Rechercher une pièce (ex: 'brake', 'alternator')" />
+      <button id="clearBtn">Clear</button>
+    </div>
+
+    <div class="controls muted">Tri : 
+      <select id="sortSelect" style="background:transparent;border:1px solid rgba(255,255,255,0.03);padding:6px;border-radius:8px;color:inherit">
+        <option value="default">Par défaut</option>
+        <option value="price_asc">Prix ↑</option>
+        <option value="price_desc">Prix ↓</option>
+      </select>
+    </div>
+
+    <div class="part-list" id="partList">
+      <!-- list injected by JS -->
+    </div>
+  </aside>
+
+  <footer>
+    Prototype créé pour Nissan Laurel C33 — ajuste les hotspots via CSS (pourcentages) pour coller à ton image.
+  </footer>
+</div>
+
+<script>
+/*
+  Dataset: zones -> parts (name, description, price USD, qty)
+  J'ai listé de nombreuses pièces communes et donné des prix "raisonnables" en USD.
+  Tu peux éditer ou étendre ce dataset.
+*/
+const catalog = {
+  engine: {
+    label: "Moteur & périphériques",
+    parts: [
+      {name:"Complete Engine (RB25DET rebuild)", price:4500, desc:"Moteur reconstruite RB25DET complet"},
+      {name:"Cylinder head rebuild", price:900, desc:"Usinage + soupapes + joints"},
+      {name:"Head gasket set", price:120, desc:"Jeu de joint de culasse"},
+      {name:"Timing belt kit", price:140, desc:"Courroie, galets, tendeur"},
+      {name:"Water pump", price:75, desc:"Pompe à eau neuve"},
+      {name:"Oil pump", price:180, desc:"Pompe à huile haute performance"},
+      {name:"Alternator (remanufactured)", price:160, desc:"Alternateur remis à neuf"},
+      {name:"Starter motor", price:120, desc:"Démarreur standard"},
+      {name:"Spark plugs (set)", price:40, desc:"Bougies x4"},
+      {name:"Fuel injectors (set)", price:350, desc:"Injecteurs haute performance set"},
+      {name:"ECU (stock)", price:300, desc:"Unité de contrôle moteur d'occasion"},
+      {name:"Mass airflow sensor (MAF)", price:95, desc:"Capteur débit massique"},
+      {name:"Air filter (performance)", price:45, desc:"Filtre à air sport"},
+      {name:"Turbocharger (used)", price:800, desc:"Turbo d'occasion en bon état"},
+    ]
+  },
+  front: {
+    label: "Avant / Carrosserie",
+    parts: [
+      {name:"Front bumper (OEM)", price:420, desc:"Pare-choc avant d'origine"},
+      {name:"Hood / Bonnet (steel)", price:250, desc:"Capot acier"},
+      {name:"Left fender", price:150, desc:"Aile gauche"},
+      {name:"Right fender", price:150, desc:"Aile droite"},
+      {name:"Headlight assembly (pair)", price:380, desc:"Phares complets (paire)"},
+      {name:"Radiator", price:200, desc:"Radiateur aluminium standard"},
+      {name:"Radiator fan", price:95, desc:"Ventilateur de refroidissement"},
+      {name:"Front grille", price:80, desc:"Calandre avant"},
+    ]
+  },
+  left_wheel: {
+    label: "Roues arrière / Suspensions",
+    parts: [
+      {name:"Wheel rim 17\" (each)", price:110, desc:"Jante alliage 17 pouces"},
+      {name:"Tire 225/45R17 (each)", price:120, desc:"Pneu performance"},
+      {name:"Brake pads (rear set)", price:70, desc:"Plaquettes arrière"},
+      {name:"Brake rotor (rear, each)", price:60, desc:"Disque arrière"},
+      {name:"Rear shock absorber", price:180, desc:"Amortisseur arrière"},
+      {name:"Coil spring (rear)", price:95, desc:"Ressort arrière"},
+      {name:"Control arm (rear)", price:140, desc:"Bras de suspension arrière"},
+      {name:"Wheel bearing (rear)", price:75, desc:"Roulement de roue arrière"},
+      {name:"Trailing arm bush kit", price:65, desc:"Kit de silentblocs"},
+    ]
+  },
+  right_wheel: {
+    label: "Roues avant / Direction",
+    parts: [
+      {name:"Brake pads (front set)", price:95, desc:"Plaquettes avant haute performance"},
+      {name:"Brake rotor (front, each)", price:80, desc:"Disque avant"},
+      {name:"Front shock absorber / strut", price:220, desc:"Amortisseur / jambe de force"},
+      {name:"Control arm (front)", price:150, desc:"Bras avant"},
+      {name:"Tie rod end", price:45, desc:"Rotule de direction"},
+      {name:"Steering rack (reconditioned)", price:450, desc:"Crémaillère remise à neuf"},
+      {name:"Wheel hub (front)", price:95, desc:"Moyeu de roue"},
+      {name:"CV axle (front)", price:140, desc:"Cardan avant complet"},
+    ]
+  },
+  exhaust: {
+    label: "Échappement",
+    parts: [
+      {name:"Exhaust manifold", price:260, desc:"Collecteur d'échappement"},
+      {name:"Downpipe (catless)", price:220, desc:"Downpipe (sans catalyseur)"},
+      {name:"Catalytic converter (used)", price:240, desc:"Catalyseur d'occasion"},
+      {name:"Muffler / Silencer", price:180, desc:"Silencieux arrière"},
+      {name:"Full exhaust system (cat-back)", price:680, desc:"Echappement complet"},
+      {name:"Gaskets & clamps (set)", price:45, desc:"Joints et colliers"},
+    ]
+  },
+  interior: {
+    label: "Intérieur",
+    parts: [
+      {name:"Front seats (pair, used)", price:450, desc:"Sièges avant (paire)"},
+      {name:"Rear bench", price:220, desc:"Banquette arrière"},
+      {name:"Dashboard (used)", price:320, desc:"Tableau de bord d'occasion"},
+      {name:"Steering wheel", price:150, desc:"Volant sport"},
+      {name:"Shift knob", price:25, desc:"Pommeau de vitesse"},
+      {name:"Carpet set", price:120, desc:"Tapis complets"},
+      {name:"AC compressor", price:240, desc:"Compresseur climatisation"},
+      {name:"Heater core", price:120, desc:"Noyau de chauffage"},
+    ]
+  },
+  rear: {
+    label: "Arrière / Coffre",
+    parts: [
+      {name:"Rear bumper (OEM)", price:380, desc:"Pare-choc arrière"},
+      {name:"Trunk lid", price:190, desc:"Couvercle de coffre"},
+      {name:"Taillight assembly (pair)", price:260, desc:"Feux arrière (paire)"},
+      {name:"Fuel pump (in-tank)", price:160, desc:"Pompe à carburant"},
+      {name:"Fuel filter", price:35, desc:"Filtre à carburant"},
+    ]
+  },
+  roof: {
+    label: "Toit & Garnitures",
+    parts: [
+      {name:"Roof panel (sheet)", price:320, desc:"Panneau de toit acier"},
+      {name:"Sunroof motor / parts", price:180, desc:"Moteur toit ouvrant"},
+      {name:"Headliner", price:95, desc:"Revêtement intérieur de toit"},
+    ]
+  },
+  front_bumper: {
+    label: "Pare-choc avant",
+    parts: [
+      {name:"Front lip / splitter", price:120, desc:"Becquet avant"},
+      {name:"Fog lights (pair)", price:110, desc:"Antibrouillards"},
+      {name:"Tow hook", price:30, desc:"Œillet de remorquage"},
+    ]
+  },
+  rear_bumper: {
+    label: "Pare-choc arrière",
+    parts: [
+      {name:"Diffuser", price:150, desc:"Diffuseur arrière"},
+      {name:"Rear fog light", price:45, desc:"Feu brouillard arrière"},
+    ]
+  }
+};
+
+// Utility to format USD
+const usd = n => `$${n.toLocaleString(undefined,{minimumFractionDigits:0})}`;
+
+// Current list shown (for search / sort)
+let currentZone = null;
+let shownParts = [];
+
+// Render parts into sidebar
+function renderParts(parts, zoneLabel){
+  const list = document.getElementById('partList');
+  const zoneName = document.getElementById('zoneName');
+  zoneName.textContent = zoneLabel || 'Aucune';
+  list.innerHTML = '';
+  if(!parts || parts.length===0){
+    list.innerHTML = `<div class="muted" style="padding:12px">Aucune pièce trouvée pour cette zone.</div>`;
+    return;
+  }
+  parts.forEach(p=>{
+    const div = document.createElement('div');
+    div.className='part-item';
+    div.innerHTML = `<div>
+        <h4>${p.name}</h4>
+        <small class="muted">${p.desc || ''}</small>
+      </div>
+      <div style="text-align:right">
+        <div class="price">${usd(p.price)}</div>
+        <small class="muted">USD</small>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+
+// Event: click hotspot
+document.querySelectorAll('.hotspot').forEach(h=>{
+  h.addEventListener('click', (ev)=>{
+    ev.stopPropagation();
+    const zone = h.dataset.zone;
+    currentZone = zone;
+    const data = catalog[zone];
+    if(data){
+      shownParts = data.parts.slice(); // copy
+      renderParts(shownParts, data.label);
+    } else {
+      shownParts = [];
+      renderParts([], 'Zone vide');
+    }
+  });
+});
+
+// Search, clear, sort
+document.getElementById('searchInput').addEventListener('input', (e)=>{
+  const q = e.target.value.trim().toLowerCase();
+  if(!currentZone){ return; }
+  const all = catalog[currentZone].parts;
+  const filtered = all.filter(p => p.name.toLowerCase().includes(q) || (p.desc && p.desc.toLowerCase().includes(q)));
+  shownParts = filtered;
+  renderParts(shownParts, catalog[currentZone].label);
+});
+document.getElementById('clearBtn').addEventListener('click', ()=>{
+  document.getElementById('searchInput').value='';
+  if(currentZone){ shownParts = catalog[currentZone].parts.slice(); renderParts(shownParts, catalog[currentZone].label); }
+});
+document.getElementById('sortSelect').addEventListener('change', (e)=>{
+  const v = e.target.value;
+  if(!currentZone) return;
+  if(v==='price_asc'){ shownParts.sort((a,b)=>a.price-b.price); }
+  else if(v==='price_desc'){ shownParts.sort((a,b)=>b.price-a.price); }
+  else { shownParts = catalog[currentZone].parts.slice(); }
+  renderParts(shownParts, catalog[currentZone].label);
+});
+
+// Export CSV
+document.getElementById('exportBtn').addEventListener('click', ()=>{
+  // export current shownParts (or all if none selected)
+  const parts = (currentZone ? (shownParts.length?shownParts:catalog[currentZone].parts) : [].concat(...Object.values(catalog).map(z=>z.parts)));
+  if(parts.length===0){ alert('Aucune pièce à exporter.'); return; }
+  let csv = 'name,description,price_usd\n';
+  parts.forEach(p=>{
+    csv += `"${p.name.replace(/"/g,'""')}","${(p.desc||'').replace(/"/g,'""')}",${p.price}\n`;
+  });
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'laurel_c33_parts.csv'; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); }, 5000);
+});
+
+// click outside to clear selection
+document.body.addEventListener('click', ()=>{
+  currentZone = null;
+  document.getElementById('zoneName').textContent = 'Aucune';
+  document.getElementById('partList').innerHTML = `<div class="muted" style="padding:12px">Clique sur une zone de la voiture pour afficher ses pièces.</div>`;
+});
+
+// initial message
+document.getElementById('partList').innerHTML = `<div class="muted" style="padding:12px">Clique sur une zone de la voiture pour afficher ses pièces.</div>`;
+</script>
+</body>
+</html>
